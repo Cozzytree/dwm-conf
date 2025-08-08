@@ -133,6 +133,7 @@ static const char *dmenucmd[] = {"dmenu_run", "-fn", dmenufont, "-nb",
 static const char *termcmd[] = {"alacritty", NULL};
 static const char *brighnessUp[] = {"brightnessctl", "s", "+5%", NULL};
 static const char *brighnessDown[] = {"brightnessctl", "s", "5%-", NULL};
+static const char *ranger[] = {"st", "-e", "ranger", NULL};
 
 #include "movestack.c"
 
@@ -150,14 +151,14 @@ static const Key keys[] = {
     {MODKEY|ShiftMask,              XK_Return, spawn, SHCMD("st")},
     {MODKEY,                        XK_b, togglebar, {0}},
     {MODKEY,                        XK_a, spawn, SHCMD("$HOME/.config/rofi/launchers/type-1/launcher.sh")},
-    {MODKEY,                        XK_z, spawn, SHCMD("ranger")},
+    {MODKEY,                        XK_z, spawn, {.v = ranger}},
     {MODKEY,                        XK_v, spawn, SHCMD("clipcat-menu")},
 
     {MODKEY|ShiftMask,              XK_Left,      movestack,      {.i = +1 } },
 	{MODKEY|ShiftMask,              XK_Right,      movestack,      {.i = -1 } },
 
-    { MODKEY,                       XK_j,      focusstackvis,  {.i = +1 } },
-	{ MODKEY,                       XK_k,      focusstackvis,  {.i = -1 } },
+    { MODKEY,                       XK_Left,      focusstackvis,  {.i = +1 } },
+	{ MODKEY,                       XK_Right,      focusstackvis,  {.i = -1 } },
 	{ MODKEY|ShiftMask,             XK_j,      focusstackhid,  {.i = +1 } },
 	{ MODKEY|ShiftMask,             XK_k,      focusstackhid,  {.i = -1 } },
 
